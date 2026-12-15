@@ -1,0 +1,746 @@
+{
+  "users": [
+    {
+      "id": 1796765144212,
+      "fullName": "youssef",
+      "email": "youssefvipp212@gmail.com",
+      "passwordHash": "$2b$10$nHu/a.HJ2fi2mn6/OfPT1uwJTd2HJDaR/4thYhumBDAKxsBLcsw6u",
+      "baseCurrency": "EGP"
+    },
+    {
+      "id": 1796765554052,
+      "fullName": "fo2sh",
+      "email": "yousseffouad212@gmail.com",
+      "passwordHash": "$2b$10$88LtpU685w9GFFEiBBSU7.86Pel7M3qkDK88EN3Yyr1781ISQU3jm",
+      "baseCurrency": "EGP"
+    },
+    {
+      "id": 1797067029478,
+      "fullName": "youssef",
+      "email": "youssefvip212@gmail.com",
+      "passwordHash": "$2b$10$HYnacbc64oXhTaPOvz.IUu/zw2pvyGz0kY4Vq5LaczGqJJBibcARm",
+      "baseCurrency": "EGP"
+    },
+    {
+      "id": 1797067304995,
+      "fullName": "bola",
+      "email": "bolagamal123@gmail.com",
+      "passwordHash": "$2b$10$n.n/wUxLHhsFFFMzd0d6kO2Y57JI93SpGJ7CoM2Hw0/b87WwZ2eGm",
+      "baseCurrency": "USD"
+    },
+    {
+      "id": 1797069243795,
+      "fullName": "andrew",
+      "email": "andrewhisham03@gmail.com",
+      "passwordHash": "$2b$10$T7DBO5uI17ssrFY5uIy6zOzAmZ6ciQIbWpt5Y6skUw55WTM6HKBwW",
+      "baseCurrency": "EGP"
+    },
+    {
+      "id": 1797071889845,
+      "fullName": "youssef",
+      "email": "youussefvip212@gmail.com",
+      "passwordHash": "$2b$10$XE3oFz1Zn7mJSHgzK5o0qe16DLlr94PhvHvYeg8.GHi1IHU9iQCXa",
+      "baseCurrency": "EGP"
+    },
+    {
+      "id": 1797074349656,
+      "fullName": "youssef",
+      "email": "you@gmail.com",
+      "passwordHash": "$2b$10$Mz2J0vlclRjqF8bAK2m/vOSxG9/319hRMeJz7TBSWnDjt9Z4kL74u",
+      "baseCurrency": "EGP"
+    }
+  ],
+  "categories": [
+    {
+      "id": 1796765144213,
+      "userId": 1796765144212,
+      "name": "Salary",
+      "type": "Income"
+    },
+    {
+      "id": 1796765144214,
+      "userId": 1796765144212,
+      "name": "Freelance",
+      "type": "Income"
+    },
+    {
+      "id": 1796765144215,
+      "userId": 1796765144212,
+      "name": "Food & Dining",
+      "type": "Expense"
+    },
+    {
+      "id": 1796765144216,
+      "userId": 1796765144212,
+      "name": "Transportation",
+      "type": "Expense"
+    },
+    {
+      "id": 1796765144217,
+      "userId": 1796765144212,
+      "name": "Bills & Utilities",
+      "type": "Expense"
+    },
+    {
+      "id": 1796765144218,
+      "userId": 1796765144212,
+      "name": "Entertainment",
+      "type": "Expense"
+    },
+    {
+      "id": 1796765144219,
+      "userId": 1796765144212,
+      "name": "Shopping",
+      "type": "Expense"
+    },
+    {
+      "id": 1796765554053,
+      "userId": 1796765554052,
+      "name": "Salary",
+      "type": "Income"
+    },
+    {
+      "id": 1796765554054,
+      "userId": 1796765554052,
+      "name": "Freelance",
+      "type": "Income"
+    },
+    {
+      "id": 1796765554055,
+      "userId": 1796765554052,
+      "name": "Food & Dining",
+      "type": "Expense"
+    },
+    {
+      "id": 1796765554056,
+      "userId": 1796765554052,
+      "name": "Transportation",
+      "type": "Expense"
+    },
+    {
+      "id": 1796765554057,
+      "userId": 1796765554052,
+      "name": "Bills & Utilities",
+      "type": "Expense"
+    },
+    {
+      "id": 1796765554058,
+      "userId": 1796765554052,
+      "name": "Entertainment",
+      "type": "Expense"
+    },
+    {
+      "id": 1796765554059,
+      "userId": 1796765554052,
+      "name": "Shopping",
+      "type": "Expense"
+    },
+    {
+      "id": 1797067029479,
+      "userId": 1797067029478,
+      "name": "Salary",
+      "type": "Income"
+    },
+    {
+      "id": 1797067029480,
+      "userId": 1797067029478,
+      "name": "Freelance",
+      "type": "Income"
+    },
+    {
+      "id": 1797067029481,
+      "userId": 1797067029478,
+      "name": "Food & Dining",
+      "type": "Expense"
+    },
+    {
+      "id": 1797067029482,
+      "userId": 1797067029478,
+      "name": "Transportation",
+      "type": "Expense"
+    },
+    {
+      "id": 1797067029483,
+      "userId": 1797067029478,
+      "name": "Bills & Utilities",
+      "type": "Expense"
+    },
+    {
+      "id": 1797067029484,
+      "userId": 1797067029478,
+      "name": "Entertainment",
+      "type": "Expense"
+    },
+    {
+      "id": 1797067029485,
+      "userId": 1797067029478,
+      "name": "Shopping",
+      "type": "Expense"
+    },
+    {
+      "id": 1797067304996,
+      "userId": 1797067304995,
+      "name": "Salary",
+      "type": "Income"
+    },
+    {
+      "id": 1797067304997,
+      "userId": 1797067304995,
+      "name": "Freelance",
+      "type": "Income"
+    },
+    {
+      "id": 1797067304998,
+      "userId": 1797067304995,
+      "name": "Food & Dining",
+      "type": "Expense"
+    },
+    {
+      "id": 1797067304999,
+      "userId": 1797067304995,
+      "name": "Transportation",
+      "type": "Expense"
+    },
+    {
+      "id": 1797067305000,
+      "userId": 1797067304995,
+      "name": "Bills & Utilities",
+      "type": "Expense"
+    },
+    {
+      "id": 1797067305001,
+      "userId": 1797067304995,
+      "name": "Entertainment",
+      "type": "Expense"
+    },
+    {
+      "id": 1797067305002,
+      "userId": 1797067304995,
+      "name": "Shopping",
+      "type": "Expense"
+    },
+    {
+      "id": 1797069243796,
+      "userId": 1797069243795,
+      "name": "Salary",
+      "type": "Income"
+    },
+    {
+      "id": 1797069243797,
+      "userId": 1797069243795,
+      "name": "Freelance",
+      "type": "Income"
+    },
+    {
+      "id": 1797069243798,
+      "userId": 1797069243795,
+      "name": "Food & Dining",
+      "type": "Expense"
+    },
+    {
+      "id": 1797069243799,
+      "userId": 1797069243795,
+      "name": "Transportation",
+      "type": "Expense"
+    },
+    {
+      "id": 1797069243800,
+      "userId": 1797069243795,
+      "name": "Bills & Utilities",
+      "type": "Expense"
+    },
+    {
+      "id": 1797069243801,
+      "userId": 1797069243795,
+      "name": "Entertainment",
+      "type": "Expense"
+    },
+    {
+      "id": 1797069243802,
+      "userId": 1797069243795,
+      "name": "Shopping",
+      "type": "Expense"
+    },
+    {
+      "id": 1797071889846,
+      "userId": 1797071889845,
+      "name": "Salary",
+      "type": "Income"
+    },
+    {
+      "id": 1797071889847,
+      "userId": 1797071889845,
+      "name": "Freelance",
+      "type": "Income"
+    },
+    {
+      "id": 1797071889848,
+      "userId": 1797071889845,
+      "name": "Food & Dining",
+      "type": "Expense"
+    },
+    {
+      "id": 1797071889849,
+      "userId": 1797071889845,
+      "name": "Transportation",
+      "type": "Expense"
+    },
+    {
+      "id": 1797071889850,
+      "userId": 1797071889845,
+      "name": "Bills & Utilities",
+      "type": "Expense"
+    },
+    {
+      "id": 1797071889851,
+      "userId": 1797071889845,
+      "name": "Entertainment",
+      "type": "Expense"
+    },
+    {
+      "id": 1797071889852,
+      "userId": 1797071889845,
+      "name": "Shopping",
+      "type": "Expense"
+    },
+    {
+      "id": 1797074349657,
+      "userId": 1797074349656,
+      "name": "Salary",
+      "type": "Income"
+    },
+    {
+      "id": 1797074349658,
+      "userId": 1797074349656,
+      "name": "Freelance",
+      "type": "Income"
+    },
+    {
+      "id": 1797074349659,
+      "userId": 1797074349656,
+      "name": "Food & Dining",
+      "type": "Expense"
+    },
+    {
+      "id": 1797074349660,
+      "userId": 1797074349656,
+      "name": "Transportation",
+      "type": "Expense"
+    },
+    {
+      "id": 1797074349661,
+      "userId": 1797074349656,
+      "name": "Bills & Utilities",
+      "type": "Expense"
+    },
+    {
+      "id": 1797074349662,
+      "userId": 1797074349656,
+      "name": "Entertainment",
+      "type": "Expense"
+    },
+    {
+      "id": 1797074349663,
+      "userId": 1797074349656,
+      "name": "Shopping",
+      "type": "Expense"
+    }
+  ],
+  "transactions": [
+    {
+      "id": 1796765640676,
+      "userId": 1796765554052,
+      "categoryName": "Salary",
+      "type": "Income",
+      "amount": 21.111121,
+      "currency": "EGP",
+      "convertedAmount": 21.111121,
+      "transactionDate": "2026-12-08",
+      "notes": ""
+    },
+    {
+      "id": 1796765655272,
+      "userId": 1796765554052,
+      "categoryName": "Bills & Utilities",
+      "type": "Expense",
+      "amount": 23,
+      "currency": "EGP",
+      "convertedAmount": 23,
+      "transactionDate": "2026-12-08",
+      "notes": ""
+    },
+    {
+      "id": 1796765710018,
+      "userId": 1796765554052,
+      "categoryName": "Entertainment",
+      "type": "Expense",
+      "amount": 1546,
+      "currency": "EGP",
+      "convertedAmount": 1546,
+      "transactionDate": "2026-12-08",
+      "notes": ""
+    },
+    {
+      "id": 1797067057467,
+      "userId": 1797067029478,
+      "categoryName": "Salary",
+      "type": "Income",
+      "amount": 10000,
+      "currency": "EGP",
+      "convertedAmount": 10000,
+      "transactionDate": "2026-12-12",
+      "notes": ""
+    },
+    {
+      "id": 1797067073520,
+      "userId": 1797067029478,
+      "categoryName": "Bills & Utilities",
+      "type": "Expense",
+      "amount": 200,
+      "currency": "EGP",
+      "convertedAmount": 200,
+      "transactionDate": "2026-12-12",
+      "notes": ""
+    },
+    {
+      "id": 1797067083584,
+      "userId": 1797067029478,
+      "categoryName": "Transportation",
+      "type": "Expense",
+      "amount": 1000,
+      "currency": "EGP",
+      "convertedAmount": 1000,
+      "transactionDate": "2026-12-12",
+      "notes": ""
+    },
+    {
+      "id": 1797067095292,
+      "userId": 1797067029478,
+      "categoryName": "Entertainment",
+      "type": "Expense",
+      "amount": 100,
+      "currency": "EGP",
+      "convertedAmount": 100,
+      "transactionDate": "2026-12-12",
+      "notes": ""
+    },
+    {
+      "id": 1797067116358,
+      "userId": 1797067029478,
+      "categoryName": "Shopping",
+      "type": "Expense",
+      "amount": 23,
+      "currency": "EUR",
+      "convertedAmount": 1347.26,
+      "transactionDate": "2026-12-12",
+      "notes": ""
+    },
+    {
+      "id": 1797067191650,
+      "userId": 1797067029478,
+      "categoryName": "Freelance",
+      "type": "Income",
+      "amount": 300,
+      "currency": "SAR",
+      "convertedAmount": 4339.18,
+      "transactionDate": "2026-12-12",
+      "notes": ""
+    },
+    {
+      "id": 1797067335853,
+      "userId": 1797067304995,
+      "categoryName": "Salary",
+      "type": "Income",
+      "amount": 15000,
+      "currency": "USD",
+      "convertedAmount": 15000,
+      "transactionDate": "2026-12-12",
+      "notes": ""
+    },
+    {
+      "id": 1797067365126,
+      "userId": 1797067304995,
+      "categoryName": "Food & Dining",
+      "type": "Expense",
+      "amount": 3000,
+      "currency": "EGP",
+      "convertedAmount": 55.31,
+      "transactionDate": "2026-12-12",
+      "notes": ""
+    },
+    {
+      "id": 1797067373601,
+      "userId": 1797067304995,
+      "categoryName": "Transportation",
+      "type": "Expense",
+      "amount": 2000,
+      "currency": "EGP",
+      "convertedAmount": 36.87,
+      "transactionDate": "2026-12-12",
+      "notes": ""
+    },
+    {
+      "id": 1797067386135,
+      "userId": 1797067304995,
+      "categoryName": "Bills & Utilities",
+      "type": "Expense",
+      "amount": 3500,
+      "currency": "EGP",
+      "convertedAmount": 64.53,
+      "transactionDate": "2026-12-12",
+      "notes": ""
+    },
+    {
+      "id": 1797067395892,
+      "userId": 1797067304995,
+      "categoryName": "Entertainment",
+      "type": "Expense",
+      "amount": 1000,
+      "currency": "EGP",
+      "convertedAmount": 18.44,
+      "transactionDate": "2026-12-12",
+      "notes": ""
+    },
+    {
+      "id": 1797067602738,
+      "userId": 1797067304995,
+      "categoryName": "Entertainment",
+      "type": "Expense",
+      "amount": 2000,
+      "currency": "EUR",
+      "convertedAmount": 2159.45,
+      "transactionDate": "2026-12-12",
+      "notes": ""
+    },
+    {
+      "id": 1797067651564,
+      "userId": 1797067304995,
+      "categoryName": "Entertainment",
+      "type": "Expense",
+      "amount": 15000,
+      "currency": "SAR",
+      "convertedAmount": 4000,
+      "transactionDate": "2026-12-12",
+      "notes": ""
+    },
+    {
+      "id": 1797067665221,
+      "userId": 1797067304995,
+      "categoryName": "Shopping",
+      "type": "Expense",
+      "amount": 6,
+      "currency": "SAR",
+      "convertedAmount": 1.6,
+      "transactionDate": "2026-12-12",
+      "notes": ""
+    },
+    {
+      "id": 1797067671195,
+      "userId": 1797067304995,
+      "categoryName": "Shopping",
+      "type": "Expense",
+      "amount": 6000,
+      "currency": "SAR",
+      "convertedAmount": 1600,
+      "transactionDate": "2026-12-12",
+      "notes": ""
+    },
+    {
+      "id": 1797069255920,
+      "userId": 1797069243795,
+      "categoryName": "Salary",
+      "type": "Income",
+      "amount": 10000,
+      "currency": "EGP",
+      "convertedAmount": 10000,
+      "transactionDate": "2026-12-12",
+      "notes": ""
+    },
+    {
+      "id": 1797069271301,
+      "userId": 1797069243795,
+      "categoryName": "Food & Dining",
+      "type": "Expense",
+      "amount": 3000,
+      "currency": "EGP",
+      "convertedAmount": 3000,
+      "transactionDate": "2026-12-12",
+      "notes": ""
+    },
+    {
+      "id": 1797069279965,
+      "userId": 1797069243795,
+      "categoryName": "Transportation",
+      "type": "Expense",
+      "amount": 3000,
+      "currency": "EGP",
+      "convertedAmount": 3000,
+      "transactionDate": "2026-12-12",
+      "notes": ""
+    },
+    {
+      "id": 1797069383416,
+      "userId": 1797069243795,
+      "categoryName": "Shopping",
+      "type": "Expense",
+      "amount": 200,
+      "currency": "EGP",
+      "convertedAmount": 200,
+      "transactionDate": "2026-12-12",
+      "notes": ""
+    },
+    {
+      "id": 1797071912393,
+      "userId": 1797071889845,
+      "categoryName": "Salary",
+      "type": "Income",
+      "amount": 1000,
+      "currency": "EUR",
+      "convertedAmount": 54000,
+      "transactionDate": "2026-12-12",
+      "notes": ""
+    },
+    {
+      "id": 1797071980900,
+      "userId": 1797071889845,
+      "categoryName": "Food & Dining",
+      "type": "Expense",
+      "amount": 100,
+      "currency": "EGP",
+      "convertedAmount": 100,
+      "transactionDate": "2026-12-12",
+      "notes": ""
+    },
+    {
+      "id": 1797071991057,
+      "userId": 1797071889845,
+      "categoryName": "Transportation",
+      "type": "Expense",
+      "amount": 200,
+      "currency": "EGP",
+      "convertedAmount": 200,
+      "transactionDate": "2026-12-12",
+      "notes": ""
+    },
+    {
+      "id": 1797072000707,
+      "userId": 1797071889845,
+      "categoryName": "Bills & Utilities",
+      "type": "Expense",
+      "amount": 25,
+      "currency": "EGP",
+      "convertedAmount": 25,
+      "transactionDate": "2026-12-12",
+      "notes": ""
+    },
+    {
+      "id": 1797072224359,
+      "userId": 1797071889845,
+      "categoryName": "Entertainment",
+      "type": "Expense",
+      "amount": 8000,
+      "currency": "EGP",
+      "convertedAmount": 8000,
+      "transactionDate": "2026-12-12",
+      "notes": ""
+    },
+    {
+      "id": 1797072673131,
+      "userId": 1797071889845,
+      "categoryName": "Shopping",
+      "type": "Expense",
+      "amount": 8000,
+      "currency": "USD",
+      "convertedAmount": 400000,
+      "transactionDate": "2026-12-12",
+      "notes": ""
+    },
+    {
+      "id": 1797072687425,
+      "userId": 1797071889845,
+      "categoryName": "Entertainment",
+      "type": "Expense",
+      "amount": 300,
+      "currency": "USD",
+      "convertedAmount": 15000,
+      "transactionDate": "2026-12-12",
+      "notes": ""
+    }
+  ],
+  "budgets": [
+    {
+      "id": 1796765582010,
+      "userId": 1796765554052,
+      "categoryName": "Food & Dining",
+      "limitAmount": 2000,
+      "month": 12,
+      "year": 2026
+    },
+    {
+      "id": 1796765681929,
+      "userId": 1796765554052,
+      "categoryName": "Entertainment",
+      "limitAmount": 12,
+      "month": 12,
+      "year": 2026
+    },
+    {
+      "id": 1797067481581,
+      "userId": 1797067304995,
+      "categoryName": "Food & Dining",
+      "limitAmount": 2000,
+      "month": 12,
+      "year": 2026
+    },
+    {
+      "id": 1797069311009,
+      "userId": 1797069243795,
+      "categoryName": "Food & Dining",
+      "limitAmount": 4000,
+      "month": 12,
+      "year": 2026
+    },
+    {
+      "id": 1797072067237,
+      "userId": 1797071889845,
+      "categoryName": "Food & Dining",
+      "limitAmount": 3000,
+      "month": 12,
+      "year": 2026
+    }
+  ],
+  "savings_goals": [
+    {
+      "id": 1796765613145,
+      "userId": 1796765554052,
+      "title": "new lap ",
+      "targetAmount": 4,
+      "currentAmount": 500,
+      "deadline": "2026-12-24"
+    },
+    {
+      "id": 1797067553543,
+      "userId": 1797067304995,
+      "title": "for a car",
+      "targetAmount": 8000,
+      "currentAmount": 1000,
+      "deadline": "2027-03-01"
+    },
+    {
+      "id": 1797069353497,
+      "userId": 1797069243795,
+      "title": "phone",
+      "targetAmount": 1000,
+      "currentAmount": 500,
+      "deadline": ""
+    },
+    {
+      "id": 1797072155847,
+      "userId": 1797071889845,
+      "title": "for car",
+      "targetAmount": 1000000,
+      "currentAmount": 8000,
+      "deadline": ""
+    }
+  ]
+}
