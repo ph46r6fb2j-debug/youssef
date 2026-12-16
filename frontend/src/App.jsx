@@ -10,7 +10,45 @@ import {
 } from 'recharts';
 
 const API_URL = 'http://localhost:5000/api';
-const COLORS = ['#6366f1', '#10b981', '#f59e0b', '#ef4444', '#231b35', '#ec4899', '#06b6d4'];
+const COLORS = ['#6366f1', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899', '#06b6d4'];
+
+// ==================== SMART OFFLINE / CLOUD FALLBACK ENGINE ====================
+const DEFAULT_CATEGORIES = [
+  { id: 1, name: 'Salary', type: 'Income' },
+  { id: 2, name: 'Freelance', type: 'Income' },
+  { id: 3, name: 'Food & Dining', type: 'Expense' },
+  { id: 4, name: 'Transportation', type: 'Expense' },
+  { id: 5, name: 'Bills & Utilities', type: 'Expense' },
+  { id: 6, name: 'Entertainment', type: 'Expense' },
+  { id: 7, name: 'Shopping', type: 'Expense' }
+];
+
+const getLocalStore = (key, fallback) => {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+};
+
+const setLocalStore = (key, val) => {
+  localStorage.setItem(key, JSON.stringify(val));
+};
+
+async function convertCurrencySmart(amount, fromCurrency, toCurrency) {
+  if (fromCurrency === toCurrency) return Number(amount);
+  try {
+    const res = await axios.get(`https://open.er-api.com/v6/latest/${fromCurrency}`, { timeout: 3500 });
+    const rate = res.data?.rates?.[toCurrency];
+    if (rate) return Number((amount * rate).toFixed(2));
+  } catch {
+    // Fallback approximate rates if offline
+  }
+  const fallbackRates = { USD: 50.0, EUR: 54.0, SAR: 13.3, EGP: 1 };
+  const inEGP = amount * (fallbackRates[fromCurrency] || 1);
+  return Number((inEGP / (fallbackRates[toCurrency] || 1)).toFixed(2));
+}
 
 export default function App() {
   // Authentication State
@@ -57,10 +95,10 @@ export default function App() {
     if (!token) return;
     try {
       const [txRes, catRes, budRes, goalRes] = await Promise.all([
-        api.get('/transactions'),
-        api.get('/categories'),
-        api.get('/budgets'),
-        api.get('/goals')
+        api.get('/transactions', { timeout: 2500 }),
+        api.get('/categories', { timeout: 2500 }),
+        api.get('/budgets', { timeout: 2500 }),
+        api.get('/goals', { timeout: 2500 })
       ]);
       setTransactions(txRes.data);
       setCategories(catRes.data);
@@ -69,6 +107,12 @@ export default function App() {
     } catch (err) {
       if (err.response?.status === 401 || err.response?.status === 403) {
         handleLogout();
+      } else {
+        // Cloud / Standalone Mode Fallback
+        setTransactions(getLocalStore('ft_local_tx', []));
+        setCategories(getLocalStore('ft_local_cats', DEFAULT_CATEGORIES));
+        setBudgets(getLocalStore('ft_local_budgets', []));
+        setGoals(getLocalStore('ft_local_goals', []));
       }
     }
   };
@@ -77,19 +121,55 @@ export default function App() {
     fetchDashboardData();
   }, [token]);
 
-  // Auth Handlers
+  // Auth Handlers (Backend + Automatic Cloud Fallback)
   const handleAuthSubmit = async (e) => {
     e.preventDefault();
     setAuthError('');
     try {
       const endpoint = isRegisterMode ? '/auth/register' : '/auth/login';
-      const res = await axios.post(`${API_URL}${endpoint}`, authForm);
+      const res = await axios.post(`${API_URL}${endpoint}`, authForm, { timeout: 2500 });
       setToken(res.data.token);
       setUser(res.data.user);
       localStorage.setItem('fintrack_token', res.data.token);
       localStorage.setItem('fintrack_user', JSON.stringify(res.data.user));
     } catch (err) {
-      setAuthError(err.response?.data?.error || 'Authentication failed. Check server connection.');
+      if (err.response?.data?.error) {
+        setAuthError(err.response.data.error);
+      } else {
+        // Standalone Cloud Auth Fallback (works on Vercel without local backend)
+        const users = getLocalStore('ft_local_users', []);
+        if (isRegisterMode) {
+          if (users.find((u) => u.email === authForm.email)) {
+            return setAuthError('Email already exists. Please login.');
+          }
+          const newUser = {
+            id: Date.now(),
+            fullName: authForm.fullName || 'Youssef',
+            email: authForm.email,
+            password: authForm.password,
+            baseCurrency: authForm.baseCurrency || 'EGP'
+          };
+          setLocalStore('ft_local_users', [...users, newUser]);
+          const demoToken = 'cloud_token_' + newUser.id;
+          setToken(demoToken);
+          setUser(newUser);
+          localStorage.setItem('fintrack_token', demoToken);
+          localStorage.setItem('fintrack_user', JSON.stringify(newUser));
+        } else {
+          const existing = users.find((u) => u.email === authForm.email && u.password === authForm.password);
+          const activeUser = existing || {
+            id: 1,
+            fullName: authForm.email.split('@')[0] || 'Youssef',
+            email: authForm.email,
+            baseCurrency: 'EGP'
+          };
+          const demoToken = 'cloud_token_' + activeUser.id;
+          setToken(demoToken);
+          setUser(activeUser);
+          localStorage.setItem('fintrack_token', demoToken);
+          localStorage.setItem('fintrack_user', JSON.stringify(activeUser));
+        }
+      }
     }
   };
 
@@ -105,7 +185,7 @@ export default function App() {
     e.preventDefault();
     if (!txForm.amount || Number(txForm.amount) <= 0) return;
     try {
-      const res = await api.post('/transactions', txForm);
+      const res = await api.post('/transactions', txForm, { timeout: 2500 });
       if (res.data.alert) {
         setBannerAlert(res.data.alert);
       } else {
@@ -114,17 +194,47 @@ export default function App() {
       setTxForm({ ...txForm, amount: '', notes: '' });
       fetchDashboardData();
       setTimeout(() => setBannerAlert(null), 6000);
-    } catch (err) {
-      setBannerAlert('❌ Error adding transaction.');
+    } catch {
+      // Cloud Fallback Save
+      const baseCurrency = user?.baseCurrency || 'EGP';
+      const convertedAmount = await convertCurrencySmart(Number(txForm.amount), txForm.currency, baseCurrency);
+      const newTx = {
+        id: Date.now(),
+        ...txForm,
+        amount: Number(txForm.amount),
+        convertedAmount
+      };
+      const updated = [newTx, ...transactions];
+      setTransactions(updated);
+      setLocalStore('ft_local_tx', updated);
+
+      // Check budget threshold locally
+      let alertMsg = `✅ Transaction added (${convertedAmount} ${baseCurrency})`;
+      if (txForm.type === 'Expense') {
+        const budget = budgets.find((b) => b.categoryName === txForm.categoryName);
+        if (budget) {
+          const spent = updated
+            .filter((t) => t.type === 'Expense' && t.categoryName === txForm.categoryName)
+            .reduce((sum, t) => sum + Number(t.convertedAmount), 0);
+          const pct = (spent / budget.limitAmount) * 100;
+          if (pct >= 100) alertMsg = `🚨 Budget Exceeded! You spent ${pct.toFixed(0)}% of your ${txForm.categoryName} budget.`;
+          else if (pct >= 80) alertMsg = `⚠️ Budget Warning: You reached ${pct.toFixed(0)}% of your ${txForm.categoryName} budget.`;
+        }
+      }
+      setBannerAlert(alertMsg);
+      setTxForm({ ...txForm, amount: '', notes: '' });
+      setTimeout(() => setBannerAlert(null), 6000);
     }
   };
 
   const handleDeleteTransaction = async (id) => {
     try {
-      await api.delete(`/transactions/${id}`);
+      await api.delete(`/transactions/${id}`, { timeout: 2000 });
       fetchDashboardData();
-    } catch (err) {
-      console.error(err);
+    } catch {
+      const updated = transactions.filter((t) => t.id !== id);
+      setTransactions(updated);
+      setLocalStore('ft_local_tx', updated);
     }
   };
 
@@ -138,13 +248,29 @@ export default function App() {
         ...budgetForm,
         month: now.getMonth() + 1,
         year: now.getFullYear()
-      });
+      }, { timeout: 2000 });
       setBudgetForm({ ...budgetForm, limitAmount: '' });
       fetchDashboardData();
       setBannerAlert('✅ Monthly budget updated successfully!');
       setTimeout(() => setBannerAlert(null), 4000);
-    } catch (err) {
-      console.error(err);
+    } catch {
+      const existing = budgets.find((b) => b.categoryName === budgetForm.categoryName);
+      let updated;
+      if (existing) {
+        updated = budgets.map((b) =>
+          b.categoryName === budgetForm.categoryName ? { ...b, limitAmount: Number(budgetForm.limitAmount) } : b
+        );
+      } else {
+        updated = [
+          ...budgets,
+          { id: Date.now(), categoryName: budgetForm.categoryName, limitAmount: Number(budgetForm.limitAmount) }
+        ];
+      }
+      setBudgets(updated);
+      setLocalStore('ft_local_budgets', updated);
+      setBudgetForm({ ...budgetForm, limitAmount: '' });
+      setBannerAlert('✅ Monthly budget updated successfully!');
+      setTimeout(() => setBannerAlert(null), 4000);
     }
   };
 
@@ -153,20 +279,32 @@ export default function App() {
     e.preventDefault();
     if (!goalForm.title || !goalForm.targetAmount) return;
     try {
-      await api.post('/goals', goalForm);
+      await api.post('/goals', goalForm, { timeout: 2000 });
       setGoalForm({ title: '', targetAmount: '', deadline: '' });
       fetchDashboardData();
-    } catch (err) {
-      console.error(err);
+    } catch {
+      const newGoal = {
+        id: Date.now(),
+        title: goalForm.title,
+        targetAmount: Number(goalForm.targetAmount),
+        currentAmount: 0,
+        deadline: goalForm.deadline
+      };
+      const updated = [...goals, newGoal];
+      setGoals(updated);
+      setLocalStore('ft_local_goals', updated);
+      setGoalForm({ title: '', targetAmount: '', deadline: '' });
     }
   };
 
   const handleContributeGoal = async (id, amount) => {
     try {
-      await api.patch(`/goals/${id}/contribute`, { amount });
+      await api.patch(`/goals/${id}/contribute`, { amount }, { timeout: 2000 });
       fetchDashboardData();
-    } catch (err) {
-      console.error(err);
+    } catch {
+      const updated = goals.map((g) => (g.id === id ? { ...g, currentAmount: g.currentAmount + Number(amount) } : g));
+      setGoals(updated);
+      setLocalStore('ft_local_goals', updated);
     }
   };
 
@@ -180,7 +318,7 @@ export default function App() {
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
-    link.setAttribute('download', `masarefy_Report_${new Date().toISOString().split('T')[0]}.csv`);
+    link.setAttribute('download', `Masarefy_Report_${new Date().toISOString().split('T')[0]}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -507,9 +645,9 @@ export default function App() {
         {/* TAB 2: TRANSACTIONS LIST */}
         {activeTab === 'transactions' && (
           <div style={styles.card}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '8px' }}>
               <h3 style={styles.cardTitle}>Transaction History</h3>
-              <div style={{ display: 'flex', gap: '8px' }}>
+              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                 {['All', 'Income', 'Expense'].map((t) => (
                   <button
                     key={t}
@@ -529,38 +667,40 @@ export default function App() {
               </div>
             </div>
 
-            <table style={styles.table}>
-              <thead>
-                <tr style={{ borderBottom: '1px solid #e2e8f0', textAlign: 'left', color: '#64748b' }}>
-                  <th style={styles.th}>Date</th>
-                  <th style={styles.th}>Category</th>
-                  <th style={styles.th}>Notes</th>
-                  <th style={styles.th}>Original</th>
-                  <th style={styles.th}>Converted ({currency})</th>
-                  <th style={styles.th}>Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                {filteredTransactions.map((tx) => (
-                  <tr key={tx.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
-                    <td style={styles.td}>{tx.transactionDate}</td>
-                    <td style={styles.td}>
-                      <span style={styles.badge}>{tx.categoryName}</span>
-                    </td>
-                    <td style={styles.td}>{tx.notes || '-'}</td>
-                    <td style={styles.td}>{tx.amount} {tx.currency}</td>
-                    <td style={{ ...styles.td, fontWeight: '600', color: tx.type === 'Income' ? '#10b981' : '#ef4444' }}>
-                      {tx.type === 'Income' ? '+' : '-'}{tx.convertedAmount} {currency}
-                    </td>
-                    <td style={styles.td}>
-                      <button onClick={() => handleDeleteTransaction(tx.id)} style={styles.iconDeleteBtn}>
-                        <Trash2 size={16} />
-                      </button>
-                    </td>
+            <div style={{ overflowX: 'auto' }}>
+              <table style={styles.table}>
+                <thead>
+                  <tr style={{ borderBottom: '1px solid #e2e8f0', textAlign: 'left', color: '#64748b' }}>
+                    <th style={styles.th}>Date</th>
+                    <th style={styles.th}>Category</th>
+                    <th style={styles.th}>Notes</th>
+                    <th style={styles.th}>Original</th>
+                    <th style={styles.th}>Converted ({currency})</th>
+                    <th style={styles.th}>Action</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {filteredTransactions.map((tx) => (
+                    <tr key={tx.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                      <td style={styles.td}>{tx.transactionDate}</td>
+                      <td style={styles.td}>
+                        <span style={styles.badge}>{tx.categoryName}</span>
+                      </td>
+                      <td style={styles.td}>{tx.notes || '-'}</td>
+                      <td style={styles.td}>{tx.amount} {tx.currency}</td>
+                      <td style={{ ...styles.td, fontWeight: '600', color: tx.type === 'Income' ? '#10b981' : '#ef4444' }}>
+                        {tx.type === 'Income' ? '+' : '-'}{tx.convertedAmount} {currency}
+                      </td>
+                      <td style={styles.td}>
+                        <button onClick={() => handleDeleteTransaction(tx.id)} style={styles.iconDeleteBtn}>
+                          <Trash2 size={16} />
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         )}
 
@@ -741,7 +881,7 @@ const styles = {
     flexWrap: 'wrap',
     gap: '1rem'
   },
-  navTabs: { display: 'flex', gap: '8px' },
+  navTabs: { display: 'flex', gap: '8px', flexWrap: 'wrap' },
   navBtn: {
     display: 'flex', alignItems: 'center', gap: '6px',
     padding: '8px 14px', borderRadius: '8px', border: 'none',
